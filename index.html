@@ -106,7 +106,7 @@ section.s{padding:clamp(72px,10vw,130px) 0}
 @media(max-width:700px){.gal .half,.gal .third{grid-column:span 12;aspect-ratio:4/5}.gal .wide{aspect-ratio:4/5}}
 </style>
 <style>
-.dirs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,22px)}
+.dirs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,22px)}
 .dir{position:relative;display:block;aspect-ratio:4/5;border-radius:6px;overflow:hidden;text-decoration:none;background:var(--bg2)}
 .dir img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .5s;filter:brightness(.7)}
 .dir:hover img,.dir:focus-visible img{transform:scale(1.05);filter:brightness(.9)}
@@ -117,6 +117,7 @@ section.s{padding:clamp(72px,10vw,130px) 0}
 .dir span{font-size:14px;color:#d7d3cb}
 .back{all:unset;cursor:pointer;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);font-size:14px;font-weight:600;margin-bottom:22px}
 .back:hover,.back:focus-visible{background:var(--ink);color:var(--bg)}
+@media(max-width:900px){.dirs{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.dirs{grid-template-columns:1fr}.dir{aspect-ratio:4/3}}
 </style>
 <section class="s" id="photos"><div class="w">
@@ -124,6 +125,7 @@ section.s{padding:clamp(72px,10vw,130px) 0}
   <div class="dirs rv">
     <a class="dir" href="#concerts"><span class="tab"></span><img src="https://static.wixstatic.com/media/c2d69d_d01ac072ec08424b81f9885f3d0c92a1~mv2.jpg" alt="" loading="lazy"><div><h3>Concerts</h3><span id="n1"></span></div></a>
     <a class="dir" href="#streetwear"><span class="tab"></span><img src="https://static.wixstatic.com/media/c2d69d_6419958bdd2044e28ed4463d5ca85633~mv2.jpg" alt="" loading="lazy"><div><h3>Streetwear</h3><span id="n2"></span></div></a>
+    <a class="dir" href="#rose"><span class="tab"></span><img src="https://static.wixstatic.com/media/c2d69d_071af038a30e4cca936066620e8cedbd~mv2.jpg" alt="" loading="lazy"><div><h3>Shooting rose</h3><span id="n3"></span></div></a>
   </div>
 </div></section>
 
@@ -147,6 +149,12 @@ section.s{padding:clamp(72px,10vw,130px) 0}
   <a class="back" href="#photos">← Mes dossiers</a>
   <div class="rv hd"><h2>Streetwear</h2><p>Portraits et looks en extérieur, couleurs franches et attitude.</p></div>
   <div class="gal" id="g2"></div>
+</div></section>
+
+<section class="s" id="rose" hidden><div class="w">
+  <a class="back" href="#photos">← Mes dossiers</a>
+  <div class="rv hd"><h2>Shooting rose</h2><p>T-shirts et pulls brodés : studio fond rose et toit en extérieur.</p></div>
+  <div class="gal" id="g3"></div>
 </div></section>
 
 <section class="s" style="padding-top:0"><div class="w brand rv">
@@ -257,10 +265,12 @@ const C=[
   ["concert-3","half","Jolagreen23 et son invité devant le décor de briques"],
   ["concert-4","wide","Édit « JOLA » : Jolagreen23 au micro, effet glitch"]
 ];
-const S=[
+const P=[
   ["street-10","third","Duo en t-shirts brodés devant un fond rose"],
   ["street-11","third","Portrait en t-shirt blanc brodé, fond rose"],
-  ["street-13","third","Pull rose sur un toit, silhouettes au premier plan"],
+  ["street-13","third","Pull rose sur un toit, silhouettes au premier plan"]
+];
+const S=[
   ["street-1","third","Look streetwear sur un terrain de basket"],
   ["street-6","third","Portrait au t-shirt jaune"],
   ["street-5","third","Portrait en extérieur"],
@@ -268,10 +278,11 @@ const S=[
   ["street-2","half","Trio devant une fresque"],
   ["street-8","wide","Groupe en tenue streetwear"]
 ];
-const ALL=[...C,...S,["street-9","","Visuel IDS Custom"]];
+const ALL=[...C,...S,...P,["street-9","","Visuel IDS Custom"]];
 const cell=([f,c,a])=>`<button class="${c} rv" data-i="${f}" aria-label="Agrandir : ${a}"><img src="${U[f]}" alt="${a}" loading="lazy" decoding="async"></button>`;
 document.getElementById("g1").innerHTML=C.map(cell).join("");
 document.getElementById("g2").innerHTML=S.map(cell).join("");
+document.getElementById("g3").innerHTML=P.map(cell).join("");
 document.querySelector("[data-i=brand]").dataset.i="street-9";
 
 const lb=document.getElementById("lb"),im=document.getElementById("lbi"),cap=document.getElementById("lbc");
@@ -290,7 +301,8 @@ document.getElementById("mq").innerHTML=Array(2).fill(["Rap","Trap","Live","Zén
 
 document.getElementById("n1").textContent=C.length+" photos · Jolagreen23, Zénith de Paris";
 document.getElementById("n2").textContent=S.length+" photos · portraits et looks";
-const V={concerts:"concerts",streetwear:"streetwear"};
+document.getElementById("n3").textContent=P.length+" photos · studio et extérieur";
+const V={concerts:"concerts",streetwear:"streetwear",rose:"rose"};
 const route=()=>{const h=location.hash.slice(1),v=V[h];
   document.getElementById("photos").hidden=!!v;
   for(const k in V)document.getElementById(k).hidden=k!==v;
